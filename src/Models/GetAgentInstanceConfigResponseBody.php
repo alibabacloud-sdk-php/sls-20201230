@@ -9,7 +9,7 @@ use AlibabaCloud\Dara\Model;
 class GetAgentInstanceConfigResponseBody extends Model
 {
     /**
-     * @var string
+     * @var string[]
      */
     public $attributes;
 
@@ -29,7 +29,7 @@ class GetAgentInstanceConfigResponseBody extends Model
     public $createTime;
 
     /**
-     * @var string[][]
+     * @var AgentInstanceConfigGrayConfigs[]
      */
     public $grayConfigs;
 
@@ -48,6 +48,9 @@ class GetAgentInstanceConfigResponseBody extends Model
 
     public function validate()
     {
+        if (\is_array($this->attributes)) {
+            Model::validateArray($this->attributes);
+        }
         if (\is_array($this->grayConfigs)) {
             Model::validateArray($this->grayConfigs);
         }
@@ -58,7 +61,12 @@ class GetAgentInstanceConfigResponseBody extends Model
     {
         $res = [];
         if (null !== $this->attributes) {
-            $res['attributes'] = $this->attributes;
+            if (\is_array($this->attributes)) {
+                $res['attributes'] = [];
+                foreach ($this->attributes as $key1 => $value1) {
+                    $res['attributes'][$key1] = $value1;
+                }
+            }
         }
 
         if (null !== $this->config) {
@@ -78,12 +86,7 @@ class GetAgentInstanceConfigResponseBody extends Model
                 $res['grayConfigs'] = [];
                 $n1 = 0;
                 foreach ($this->grayConfigs as $item1) {
-                    if (\is_array($item1)) {
-                        $res['grayConfigs'][$n1++] = [];
-                        foreach ($item1 as $key2 => $value2) {
-                            $res['grayConfigs'][$n1++][$key2] = $value2;
-                        }
-                    }
+                    $res['grayConfigs'][$n1++] = null !== $item1 ? $item1->toArray($noStream) : $item1;
                 }
             }
         }
@@ -104,7 +107,12 @@ class GetAgentInstanceConfigResponseBody extends Model
     {
         $model = new self();
         if (isset($map['attributes'])) {
-            $model->attributes = $map['attributes'];
+            if (!empty($map['attributes'])) {
+                $model->attributes = [];
+                foreach ($map['attributes'] as $key1 => $value1) {
+                    $model->attributes[$key1] = $value1;
+                }
+            }
         }
 
         if (isset($map['config'])) {
@@ -124,12 +132,7 @@ class GetAgentInstanceConfigResponseBody extends Model
                 $model->grayConfigs = [];
                 $n1 = 0;
                 foreach ($map['grayConfigs'] as $item1) {
-                    if (!empty($item1)) {
-                        $model->grayConfigs[$n1++] = [];
-                        foreach ($item1 as $key2 => $value2) {
-                            $model->grayConfigs[$n1++][$key2] = $value2;
-                        }
-                    }
+                    $model->grayConfigs[$n1++] = AgentInstanceConfigGrayConfigs::fromMap($item1);
                 }
             }
         }
