@@ -48,7 +48,8 @@ class ListSavedSearchResponseBody extends Model
                 $res['savedsearchItems'] = [];
                 $n1 = 0;
                 foreach ($this->savedsearchItems as $item1) {
-                    $res['savedsearchItems'][$n1++] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    $res['savedsearchItems'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
                 }
             }
         }
@@ -77,7 +78,8 @@ class ListSavedSearchResponseBody extends Model
                 $model->savedsearchItems = [];
                 $n1 = 0;
                 foreach ($map['savedsearchItems'] as $item1) {
-                    $model->savedsearchItems[$n1++] = SavedSearch::fromMap($item1);
+                    $model->savedsearchItems[$n1] = SavedSearch::fromMap($item1);
+                    ++$n1;
                 }
             }
         }

@@ -16,6 +16,11 @@ class ListLogtailPipelineConfigRequest extends Model
     /**
      * @var string
      */
+    public $configType;
+
+    /**
+     * @var string
+     */
     public $logstoreName;
 
     /**
@@ -29,6 +34,7 @@ class ListLogtailPipelineConfigRequest extends Model
     public $size;
     protected $_name = [
         'configName' => 'configName',
+        'configType' => 'configType',
         'logstoreName' => 'logstoreName',
         'offset' => 'offset',
         'size' => 'size',
@@ -44,6 +50,10 @@ class ListLogtailPipelineConfigRequest extends Model
         $res = [];
         if (null !== $this->configName) {
             $res['configName'] = $this->configName;
+        }
+
+        if (null !== $this->configType) {
+            $res['configType'] = $this->configType;
         }
 
         if (null !== $this->logstoreName) {
@@ -71,6 +81,10 @@ class ListLogtailPipelineConfigRequest extends Model
         $model = new self();
         if (isset($map['configName'])) {
             $model->configName = $map['configName'];
+        }
+
+        if (isset($map['configType'])) {
+            $model->configType = $map['configType'];
         }
 
         if (isset($map['logstoreName'])) {
